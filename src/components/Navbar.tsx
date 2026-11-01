@@ -62,14 +62,14 @@ export default function Navbar() {
       {/* ========================================================================= */}
       <div className="hidden lg:flex items-stretch w-full max-w-[1440px] mx-auto h-[80px]">
         {/* 1. LEFT NAVIGATION BLOCK */}
-        <div className="flex-1 flex items-stretch">
+        <div className="flex-1 min-w-0 flex items-stretch">
           {leftLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex-1 flex items-center justify-center text-center px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
+                className={`flex-1 min-w-0 flex items-center justify-center text-center px-2 xl:px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
                   isActive
                     ? isDarkOverlay
                       ? "text-terracotta-400 font-semibold"
@@ -80,7 +80,7 @@ export default function Navbar() {
                 }`}
               >
                 <span
-                  className={`text-xs sm:text-[13px] font-medium tracking-[0.18em] uppercase transition-transform group-hover:scale-105 ${
+                  className={`whitespace-nowrap text-xs sm:text-[13px] font-medium tracking-[0.18em] uppercase transition-transform group-hover:scale-105 ${
                     isDarkOverlay
                       ? "drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]"
                       : ""
@@ -131,7 +131,7 @@ export default function Navbar() {
         </div>
 
         {/* 3. RIGHT NAVIGATION BLOCK */}
-        <div className="flex-1 flex items-stretch">
+        <div className="flex-1 min-w-0 flex items-stretch">
           {/* Firm & About Link Cells */}
           {rightLinks.map((link) => {
             const isActive = pathname === link.href;
@@ -139,7 +139,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex-1 flex items-center justify-center text-center px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
+                className={`flex-1 min-w-0 flex items-center justify-center text-center px-2 xl:px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
                   isActive
                     ? isDarkOverlay
                       ? "text-terracotta-400 font-semibold"
@@ -150,7 +150,7 @@ export default function Navbar() {
                 }`}
               >
                 <span
-                  className={`text-xs sm:text-[13px] font-medium tracking-[0.18em] uppercase transition-transform group-hover:scale-105 ${
+                  className={`whitespace-nowrap text-xs sm:text-[13px] font-medium tracking-[0.18em] uppercase transition-transform group-hover:scale-105 ${
                     isDarkOverlay
                       ? "drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]"
                       : ""
@@ -174,7 +174,7 @@ export default function Navbar() {
           })}
 
           {/* Controls & Social Icons Cell */}
-          <div className="flex items-center justify-center px-5 xl:px-8 gap-3 sm:gap-4 h-full">
+          <div className="flex-1 min-w-0 flex items-center justify-center px-2 xl:px-4 gap-3 sm:gap-4 h-full">
             {/* Dark/Light Mode Toggle */}
             <button
               onClick={() => setTheme(theme === "light" ? "dark" : "light")}

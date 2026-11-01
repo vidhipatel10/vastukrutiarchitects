@@ -8,7 +8,7 @@ export async function GET() {
       settings = await prisma.siteSettings.create({
         data: {
           id: 1,
-          whatsapp: "919100010573",
+          whatsapp: "919421586593",
           email: "vastukruti24@gmail.com",
           instagram: "https://www.instagram.com/vastu_kruti24",
           aboutText: "Vastukruti Architects crafts inspiring residential and commercial spaces that blend timeless tradition with modern innovation.",

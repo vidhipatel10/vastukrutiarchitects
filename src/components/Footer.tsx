@@ -32,18 +32,15 @@ export default function Footer() {
             <Image
               src="/brand/vastukruti_logo_light.png"
               alt="VastuKruti Architects"
-              width={220}
-              height={56}
+              width={280}
+              height={76}
               style={{ width: "auto" }}
-              className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              className="h-16 sm:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
             />
           </Link>
 
           {/* Address & Details */}
           <div className="space-y-2 text-xs sm:text-sm text-gray-400 font-light leading-relaxed max-w-sm">
-            <p className="font-medium text-gray-200 tracking-wide">
-              VastuKruti Architects &amp; Interior Studio
-            </p>
             <p className="text-gray-400">
               PUNE &bull; MUMBAI &bull; SOLAPUR -  PAN  INDIA
             </p>

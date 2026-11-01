@@ -23,7 +23,7 @@ const services = [
     ),
   },
   {
-    title: "Interior Styling",
+    title: "Interior Design",
     desc: "A seamless blend of texture, colour, and light — curated interiors that tell your unique story.",
     icon: (
       <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">

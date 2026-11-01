@@ -531,8 +531,8 @@ export default function AdminDashboard() {
           <button
             onClick={() => setActiveTab("enquiries")}
             className={`pb-4 text-sm font-semibold transition-all relative whitespace-nowrap ${activeTab === "enquiries"
-                ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
-                : "text-gray-400 hover:text-white"
+              ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
+              : "text-gray-400 hover:text-white"
               }`}
           >
             Enquiries ({enquiries.length})
@@ -540,8 +540,8 @@ export default function AdminDashboard() {
           <button
             onClick={() => setActiveTab("projects")}
             className={`pb-4 text-sm font-semibold transition-all relative whitespace-nowrap ${activeTab === "projects"
-                ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
-                : "text-gray-400 hover:text-white"
+              ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
+              : "text-gray-400 hover:text-white"
               }`}
           >
             Projects Management ({projects.length})
@@ -549,8 +549,8 @@ export default function AdminDashboard() {
           <button
             onClick={() => setActiveTab("team")}
             className={`pb-4 text-sm font-semibold transition-all relative whitespace-nowrap ${activeTab === "team"
-                ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
-                : "text-gray-400 hover:text-white"
+              ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
+              : "text-gray-400 hover:text-white"
               }`}
           >
             Firm Team ({teamMembers.length})
@@ -558,8 +558,8 @@ export default function AdminDashboard() {
           <button
             onClick={() => setActiveTab("settings")}
             className={`pb-4 text-sm font-semibold transition-all relative whitespace-nowrap ${activeTab === "settings"
-                ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
-                : "text-gray-400 hover:text-white"
+              ? "text-blue-400 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-blue-500"
+              : "text-gray-400 hover:text-white"
               }`}
           >
             Site Settings
@@ -575,8 +575,8 @@ export default function AdminDashboard() {
                   key={f}
                   onClick={() => setEnquiryFilter(f)}
                   className={`capitalize px-4 py-1.5 rounded-full text-xs font-medium border transition-all ${enquiryFilter === f
-                      ? "bg-blue-600 border-blue-600 text-white"
-                      : "bg-gray-900 border-gray-800 text-gray-400 hover:text-white"
+                    ? "bg-blue-600 border-blue-600 text-white"
+                    : "bg-gray-900 border-gray-800 text-gray-400 hover:text-white"
                     }`}
                 >
                   {f}
@@ -604,10 +604,10 @@ export default function AdminDashboard() {
                           <h3 className="font-bold text-white text-lg">{e.name}</h3>
                           <span
                             className={`text-xs px-2.5 py-0.5 rounded-full font-medium capitalize ${e.status === "new"
-                                ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
-                                : e.status === "replied"
-                                  ? "bg-green-500/20 text-green-400 border border-green-500/30"
-                                  : "bg-gray-800 text-gray-400"
+                              ? "bg-blue-500/20 text-blue-400 border border-blue-500/30"
+                              : e.status === "replied"
+                                ? "bg-green-500/20 text-green-400 border border-green-500/30"
+                                : "bg-gray-800 text-gray-400"
                               }`}
                           >
                             {e.status}
@@ -711,11 +711,10 @@ export default function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => toggleProjectFeatured(p.id, p.isFeatured)}
-                            className={`flex-1 text-xs py-1.5 px-3 rounded-xl border font-medium transition-all flex items-center justify-center gap-1.5 ${
-                              p.isFeatured
+                            className={`flex-1 text-xs py-1.5 px-3 rounded-xl border font-medium transition-all flex items-center justify-center gap-1.5 ${p.isFeatured
                                 ? "bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30"
                                 : "bg-gray-800/90 text-gray-400 border-gray-700/80 hover:text-white hover:bg-gray-700"
-                            }`}
+                              }`}
                             title={p.isFeatured ? "Click to unmark as featured" : "Click to mark as featured"}
                           >
                             <span>{p.isFeatured ? "★ Featured" : "☆ Mark Featured"}</span>
@@ -832,7 +831,7 @@ export default function AdminDashboard() {
                 <input
                   type="text" value={settings.whatsapp}
                   onChange={(e) => setSettings({ ...settings, whatsapp: e.target.value })}
-                  placeholder="919100010573"
+                  placeholder="9194215 86593"
                   className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-blue-500"
                 />
               </div>
