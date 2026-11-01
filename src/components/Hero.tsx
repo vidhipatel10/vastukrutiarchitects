@@ -2,25 +2,51 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState, useEffect } from "react";
+
+const heroImages = [
+  "/projects/hero%20page%20photo%201.jpg",
+  "/projects/hero%20page%20photo%202.jpg",
+  "/projects/hero%20page%20photo%203.jpg",
+  "/projects/hero%20page%20photo%204.jpg",
+];
 
 export default function Hero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <section className="relative h-screen w-full flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <Image
-        src="/projects/front%20page%20image.jpg"
-        alt="Vastukruti Architects hero"
-        fill
-        priority
-        className="object-cover object-center"
-      />
+      {/* Background Images Carousel */}
+      <div className="absolute inset-0 overflow-hidden">
+        {heroImages.map((src, index) => (
+          <Image
+            key={src}
+            src={src}
+            alt={`Vastukruti Architects hero ${index + 1}`}
+            fill
+            priority={index === 0}
+            className={`object-cover object-center transition-all duration-1000 ease-in-out ${
+              index === currentIndex
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-105 pointer-events-none"
+            }`}
+            sizes="100vw"
+          />
+        ))}
+      </div>
+
       {/* Dark gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70 z-10 pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-
-
+      <div className="relative z-20 text-center px-6 max-w-4xl mx-auto">
         <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
           Spaces That{" "}
           <span className="text-terracotta-400 italic font-light">Inspire</span>
@@ -44,8 +70,24 @@ export default function Hero() {
         </div>
       </div>
 
+      {/* Slide Indicators */}
+      <div className="absolute bottom-8 right-6 sm:right-10 z-20 flex items-center gap-2">
+        {heroImages.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrentIndex(i)}
+            className={`h-1.5 rounded-full transition-all duration-500 ${
+              i === currentIndex
+                ? "w-7 bg-terracotta-400"
+                : "w-2 bg-white/40 hover:bg-white/70"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-white/50">
         <span className="text-xs tracking-widest uppercase">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-white/50 to-transparent" />
       </div>
