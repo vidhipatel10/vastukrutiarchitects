@@ -32,11 +32,10 @@ export default function Hero() {
             alt={`Vastukruti Architects hero ${index + 1}`}
             fill
             priority={index === 0}
-            className={`object-cover object-center transition-all duration-1000 ease-in-out ${
-              index === currentIndex
+            className={`object-cover object-center transition-all duration-1000 ease-in-out ${index === currentIndex
                 ? "opacity-100 scale-100"
                 : "opacity-0 scale-105 pointer-events-none"
-            }`}
+              }`}
             sizes="100vw"
           />
         ))}
@@ -76,11 +75,10 @@ export default function Hero() {
           <button
             key={i}
             onClick={() => setCurrentIndex(i)}
-            className={`h-1.5 rounded-full transition-all duration-500 ${
-              i === currentIndex
+            className={`h-1.5 rounded-full transition-all duration-600 ${i === currentIndex
                 ? "w-7 bg-terracotta-400"
                 : "w-2 bg-white/40 hover:bg-white/70"
-            }`}
+              }`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}

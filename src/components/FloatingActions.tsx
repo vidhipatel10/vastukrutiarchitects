@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
@@ -32,7 +32,7 @@ export default function FloatingActions() {
 
       {/* WhatsApp */}
       <a
-        href="https://wa.me/919421586593?text=Hello%20Vastukruti%20Architects%2C%20I%20would%20like%20to%20discuss%20a%20project."
+        href={`https://wa.me/919421586593?text=${encodeURIComponent("Hello Vastukruti Architects & interiors, I would like to discuss a project.")}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

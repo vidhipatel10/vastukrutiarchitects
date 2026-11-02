@@ -86,7 +86,7 @@ export default function AboutSection() {
               }
             />
             <StatItem
-              target={6}
+              target={4}
               suffix="+"
               label="Years of Experience"
               icon={

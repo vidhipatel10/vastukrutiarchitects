@@ -41,8 +41,8 @@ export default function ContactPage() {
     {
       icon: "M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
       label: "Email",
-      value: "@vastu_kruti24",
-      href: "mailto:@vastu_kruti24",
+      value: "vastukruti24@gmail.com",
+      href: "mailto:vastukruti24@gmail.com",
     },
     {
       icon: "M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
@@ -53,7 +53,7 @@ export default function ContactPage() {
     {
       icon: "M4 6h16M4 12h16M4 18h7",
       label: "Instagram",
-      value: "@vastu_kruti24",
+      value: "vastu_kruti24",
       href: "https://www.instagram.com/vastu_kruti24",
     },
   ];
@@ -104,8 +104,8 @@ export default function ContactPage() {
             </div>
             <div className="p-6 bg-plum-50/40 dark:bg-gray-900 rounded-2xl border border-plum-100 dark:border-gray-800">
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                For all project inquiries, email @vastu_kruti24 with the subject NEW PROJECT <br></br>
-                For all job inquiries, @vastu_kruti24
+                For all project inquiries, email vastukruti24@gmail.com with the subject NEW PROJECT <br></br>
+                For all job inquiries, vastukruti24@gmail.com
               </p>
             </div>
           </div>

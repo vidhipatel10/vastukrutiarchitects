@@ -54,10 +54,10 @@ export default function Footer() {
             </p>
             <p>
               <a
-                href="tel:+919100010573"
+                href="tel:+9194215 86593"
                 className="hover:text-terracotta-400 transition-colors duration-200"
               >
-                +91 91000 10573
+                +91 94215 86593
               </a>
             </p>
           </div>
