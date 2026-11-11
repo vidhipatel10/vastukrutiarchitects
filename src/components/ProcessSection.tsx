@@ -1,5 +1,7 @@
 "use client";
 
+import { useInView } from "@/lib/useInView";
+
 const steps = [
   {
     number: "01",
@@ -23,7 +25,11 @@ const steps = [
   },
 ];
 
+const STEP_GAP = 450; // ms between each step appearing
+
 export default function ProcessSection() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.25);
+
   return (
     <section className="py-24 px-6 bg-plum-950 relative overflow-hidden">
       {/* subtle grid pattern */}
@@ -40,19 +46,57 @@ export default function ProcessSection() {
           <h2 className="text-4xl md:text-5xl font-bold text-white">Our Process</h2>
         </div>
 
-        <div className="grid gap-0 md:grid-cols-4 relative">
-          {/* connector line */}
-          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-terracotta-600/50 to-transparent" />
+        <div ref={ref} className="grid gap-0 md:grid-cols-4 relative">
+          {/* connector line: faint base + a bright line that draws itself left to right */}
+          <div className="hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-white/10" />
+          <div
+            className={`hidden md:block absolute top-10 left-[12.5%] right-[12.5%] h-px origin-left bg-gradient-to-r from-terracotta-600/30 via-terracotta-500 to-terracotta-600/30 transition-transform duration-[2000ms] ease-out ${
+              inView ? "scale-x-100" : "scale-x-0"
+            }`}
+          />
 
-          {steps.map((s) => (
-            <div key={s.number} className="flex flex-col items-center text-center p-6 relative">
-              <div className="w-20 h-20 rounded-full bg-terracotta-600/20 border border-terracotta-500/50 flex items-center justify-center mb-6 relative z-10 shadow-lg shadow-terracotta-950/50">
-                <span className="text-terracotta-400 font-bold text-lg tracking-wider">{s.number}</span>
+          {steps.map((s, i) => {
+            const delay = `${i * STEP_GAP}ms`;
+            const textDelay = `${i * STEP_GAP + 250}ms`;
+            return (
+              <div key={s.number} className="group flex flex-col items-center text-center p-6 relative">
+                {/* number circle pops in */}
+                <div
+                  className={`w-20 h-20 rounded-full bg-terracotta-600/20 border border-terracotta-500/50 flex items-center justify-center mb-6 relative z-10 shadow-lg shadow-terracotta-950/50 transition-all duration-700 ease-out group-hover:bg-terracotta-600 group-hover:scale-110 ${
+                    inView ? "opacity-100 scale-100" : "opacity-0 scale-50"
+                  }`}
+                  style={{ transitionDelay: inView ? delay : "0ms" }}
+                >
+                  <span className="text-terracotta-400 group-hover:text-white font-bold text-lg tracking-wider transition-colors duration-300">
+                    {s.number}
+                  </span>
+                  {/* one soft ripple when the step appears */}
+                  {inView && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full border border-terracotta-400/60 animate-ping"
+                      style={{
+                        animationDelay: delay,
+                        animationIterationCount: 2,
+                        animationFillMode: "backwards",
+                      }}
+                    />
+                  )}
+                </div>
+
+                {/* text fades up after its circle */}
+                <div
+                  className={`transition-all duration-700 ease-out ${
+                    inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                  }`}
+                  style={{ transitionDelay: inView ? textDelay : "0ms" }}
+                >
+                  <h3 className="text-white font-bold text-lg mb-3">{s.title}</h3>
+                  <p className="text-gray-300 text-sm leading-relaxed">{s.desc}</p>
+                </div>
               </div>
-              <h3 className="text-white font-bold text-lg mb-3">{s.title}</h3>
-              <p className="text-gray-300 text-sm leading-relaxed">{s.desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

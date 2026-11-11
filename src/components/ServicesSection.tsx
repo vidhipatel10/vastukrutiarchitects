@@ -1,5 +1,7 @@
 "use client";
 
+import { useInView } from "@/lib/useInView";
+
 const services = [
   {
     title: "Residential Design",
@@ -35,6 +37,8 @@ const services = [
 ];
 
 export default function ServicesSection() {
+  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+
   return (
     <section className="py-24 px-6 bg-plum-50/40 dark:bg-gray-900/60">
       <div className="max-w-6xl mx-auto">
@@ -44,17 +48,23 @@ export default function ServicesSection() {
           </p>
           <h2 className="text-4xl md:text-5xl font-bold text-plum-900 dark:text-white">Our Services</h2>
         </div>
-        <div className="grid gap-8 md:grid-cols-3">
-          {services.map((s) => (
+
+        <div ref={ref} className="grid gap-8 md:grid-cols-3">
+          {services.map((s, i) => (
             <div
               key={s.title}
-              className="group p-8 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-terracotta-300 dark:hover:border-terracotta-800 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className={`transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+                inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+              }`}
+              style={{ transitionDelay: inView ? `${i * 130}ms` : "0ms" }}
             >
-              <div className="w-16 h-16 flex items-center justify-center bg-terracotta-50 dark:bg-terracotta-950/60 text-terracotta-600 dark:text-terracotta-400 rounded-xl mb-6 group-hover:scale-110 group-hover:bg-terracotta-600 group-hover:text-white transition-all duration-300 shadow-sm">
-                {s.icon}
+              <div className="group h-full p-8 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 hover:border-terracotta-300 dark:hover:border-terracotta-800 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+                <div className="w-16 h-16 flex items-center justify-center bg-terracotta-50 dark:bg-terracotta-950/60 text-terracotta-600 dark:text-terracotta-400 rounded-xl mb-6 group-hover:scale-110 group-hover:bg-terracotta-600 group-hover:text-white transition-all duration-300 shadow-sm">
+                  {s.icon}
+                </div>
+                <h3 className="text-xl font-bold text-plum-900 dark:text-white mb-3">{s.title}</h3>
+                <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">{s.desc}</p>
               </div>
-              <h3 className="text-xl font-bold text-plum-900 dark:text-white mb-3">{s.title}</h3>
-              <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">{s.desc}</p>
             </div>
           ))}
         </div>

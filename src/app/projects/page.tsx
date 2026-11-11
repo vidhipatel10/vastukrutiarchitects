@@ -92,23 +92,24 @@ export default function ProjectsPage() {
     <>
       <main className="min-h-screen bg-stone-50/50 dark:bg-gray-950 pt-20 transition-colors duration-300">
         {/* Hero Section */}
-        <div className="relative h-64 md:h-80 flex items-center justify-center bg-plum-950 overflow-hidden">
-          <Image
-            src="/projects/residentail interior 1.2.png"
-            alt="Projects"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center opacity-30"
+        <div className="bg-plum-950 py-20 text-center relative overflow-hidden">
+          {/* subtle grid pattern */}
+          <div
+            className="absolute inset-0 opacity-5 pointer-events-none"
+            style={{
+              backgroundImage: "linear-gradient(#ffffff 1px,transparent 1px),linear-gradient(90deg,#ffffff 1px,transparent 1px)",
+              backgroundSize: "60px 60px",
+            }}
           />
-          <div className="relative z-10 text-center px-4">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-terracotta-900/20 via-transparent to-transparent pointer-events-none" />
+          <div className="relative z-10 max-w-lg mx-auto px-4">
             <p className="text-xs uppercase tracking-[0.3em] text-terracotta-400 font-semibold mb-3">
               Portfolio
             </p>
             <h1 className="font-heading text-4xl md:text-6xl font-normal text-white tracking-tight">
               Our Projects
             </h1>
-            <p className="text-gray-300 mt-3 max-w-md mx-auto text-sm leading-relaxed font-light">
+            <p className="text-gray-300 mt-4 max-w-md mx-auto text-sm leading-relaxed font-light">
               Every space tells a story. Discover our curated portfolio of residential, commercial, and architectural works.
             </p>
           </div>

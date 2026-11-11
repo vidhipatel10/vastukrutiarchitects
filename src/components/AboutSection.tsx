@@ -1,7 +1,66 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useReveal } from "@/lib/useReveal";
 import { useCountUp } from "@/lib/useCountUp";
+
+const ABOUT_TEXT =
+  "At Vastukruti Architecture & Interiors, we believe exceptional architecture is an artful expression of culture, craftsmanship, and creativity. Through refined aesthetics, thoughtful spatial planning, and meticulous attention to detail, we craft timeless spaces that embody elegance, functionality, and individuality.";
+
+/** Paragraph whose words light up one by one as you scroll past it */
+function ScrubText({ text, className = "" }: { text: string; className?: string }) {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const words = text.split(/\s+/);
+  const [lit, setLit] = useState(0);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      setLit(words.length);
+      return;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const p = Math.min(
+        1,
+        Math.max(0, (window.innerHeight * 0.85 - r.top) / (r.height + window.innerHeight * 0.25))
+      );
+      setLit(Math.round(p * words.length));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [words.length]);
+
+  return (
+    <p ref={ref} className={className}>
+      {words.map((w, i) => (
+        <span
+          key={i}
+          className="transition-opacity duration-300"
+          style={{ opacity: i < lit ? 1 : 0.18 }}
+        >
+          {w}
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
 
 function StatItem({
   target,
@@ -63,9 +122,8 @@ export default function AboutSection() {
             </h2>
           </div>
           <div className="md:col-span-7 space-y-5 text-gray-700 dark:text-gray-300 text-base sm:text-lg leading-relaxed font-light">
-            <p>
-              At Vastukruti Architecture & Interiors, we believe exceptional architecture is an artful expression of culture, craftsmanship, and creativity. Through refined aesthetics, thoughtful spatial planning, and meticulous attention to detail, we craft timeless spaces that embody elegance, functionality, and individuality.
-            </p>
+            {/* words light up as you scroll */}
+            <ScrubText text={ABOUT_TEXT} />
             <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base leading-relaxed">
               From bespoke residences and sophisticated interiors to distinguished commercial developments, every project reflects our commitment to design excellence, creating meaningful environments that inspire, elevate, and enrich the way people live and experience spaces.
             </p>

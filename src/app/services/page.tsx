@@ -14,7 +14,7 @@ const services = [
     subtitle: "The art of the detail",
     desc: "For spaces that need thoughtful transformation, our interior design and styling service brings cohesion and beauty through furniture curation, bespoke joinery, colour consultation, and tactile material harmony.",
     features: ["Colour Consultation", "Furniture Selection", "Art & Accessory Curation", "Soft Furnishings", "Bespoke Joinery", "Space Planning"],
-    img: "/projects/residentail interior 1.6.jpg",
+    img: "/sevices%20page%20photos/Interior%20design.jfif",
     imgAlt: "Interior design and styling",
   },
   {
@@ -22,7 +22,7 @@ const services = [
     subtitle: "Buildings that endure",
     desc: "Our architectural services cover everything from initial feasibility to final completion — including structural coordination, regulatory approvals, and project management throughout the build.",
     features: ["Feasibility Studies", "Architectural Drawings", "Structural Coordination", "Regulatory Approvals", "Contractor Management", "Quality Assurance"],
-    img: "/projects/residentail project 2.1.jpg",
+    img: "/sevices%20page%20photos/Architectural%20Design.jfif",
     imgAlt: "Architectural design",
   },
   {
@@ -30,7 +30,7 @@ const services = [
     subtitle: "Spaces that mean business",
     desc: "We design workplaces, retail environments, and hospitality spaces that drive results. Our commercial projects balance brand identity, operational efficiency, and the human experience of the space.",
     features: ["Brand Alignment", "Workflow Optimisation", "Ergonomic Planning", "Lighting Design", "Signage & Wayfinding", "Phased Implementation"],
-    img: "/projects/residentail project 2.jpg",
+    img: "/sevices%20page%20photos/Commercial%20Spaces.jfif",
     imgAlt: "Commercial architecture",
   },
 ];

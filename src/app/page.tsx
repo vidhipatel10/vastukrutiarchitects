@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import AboutSection from "@/components/AboutSection";
 import ServicesSection from "@/components/ServicesSection";
 import ProcessSection from "@/components/ProcessSection";
+import BeforeAfterSection from "@/components/BeforeAfterSection";
 import ProjectsPreview from "@/components/ProjectsPreview";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactCTA from "@/components/ContactCTA";
@@ -79,6 +80,7 @@ export default async function Home() {
       <AboutSection />
       <ServicesSection />
       <ProcessSection />
+      <BeforeAfterSection />
       <ProjectsPreview initialProjects={featuredProjects} />
       <TestimonialsSection />
       <ContactCTA />
