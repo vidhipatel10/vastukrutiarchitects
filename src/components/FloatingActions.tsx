@@ -32,7 +32,7 @@ export default function FloatingActions() {
 
       {/* WhatsApp */}
       <a
-        href={`https://wa.me/919421586593?text=${encodeURIComponent("Hello Vastukruti Architects & interiors, I would like to discuss a project.")}`}
+        href={`https://wa.me/919421586593?text=${encodeURIComponent("Hello Vastukruti Architecture & interiors, I would like to discuss a project.")}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

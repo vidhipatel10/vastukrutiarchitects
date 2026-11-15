@@ -188,7 +188,7 @@ export default function ProjectsPage() {
                     <div className="order-2 md:order-1 md:col-span-5 flex flex-col justify-center">
                       {/* Project Title */}
                       <Link href={`/projects/${p.slug}`} className="block group/title">
-                        <h2 className="font-heading text-2xl sm:text-3xl md:text-3xl lg:text-[40px] font-normal text-plum-950 dark:text-stone-100 tracking-tight leading-[1.2] group-hover/title:text-terracotta-600 dark:group-hover/title:text-terracotta-400 transition-colors duration-300">
+                        <h2 className="font-heading text-2xl sm:text-3xl md:text-3xl lg:text-[40px] font-normal text-[#4c2440] dark:text-[#eed2e7] tracking-tight leading-[1.2] group-hover/title:text-terracotta-600 dark:group-hover/title:text-terracotta-400 transition-colors duration-300">
                           {p.title}
                         </h2>
                       </Link>
