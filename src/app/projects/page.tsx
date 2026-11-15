@@ -207,7 +207,7 @@ export default function ProjectsPage() {
                       <div className="mt-6 sm:mt-8">
                         <Link
                           href={`/projects/${p.slug}`}
-                          className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 border border-plum-950/40 dark:border-stone-400/40 text-plum-950 dark:text-stone-100 hover:bg-plum-950 hover:text-white dark:hover:bg-stone-100 dark:hover:text-plum-950 text-xs font-semibold tracking-[0.25em] uppercase rounded-sm transition-all duration-300 group/btn"
+                          className="inline-flex items-center justify-center px-6 sm:px-7 py-3 sm:py-3.5 border border-[#4c2440]/40 dark:border-[#eed2e7]/40 text-[#4c2440] dark:text-[#eed2e7] hover:bg-[#4c2440] hover:text-white dark:hover:bg-[#eed2e7] dark:hover:text-[#4c2440] text-xs font-semibold tracking-[0.25em] uppercase rounded-sm transition-all duration-300 group/btn"
                         >
                           <span>EXPLORE PROJECT</span>
                           <svg

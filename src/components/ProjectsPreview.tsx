@@ -86,13 +86,17 @@ export default function ProjectsPreview({ initialProjects }: ProjectsPreviewProp
     // section height = how far the track must travel + one screen
     const measure = () => {
       const extra = Math.max(0, track.scrollWidth - window.innerWidth);
-      setSectionH(extra > 0 ? extra + window.innerHeight : null);
+      const neededH = extra > 0 ? extra + window.innerHeight : null;
+      setSectionH((prev) => (prev !== neededH ? neededH : prev));
+      if (neededH && section) {
+        section.style.height = `${neededH}px`;
+      }
     };
 
     const update = () => {
       raf = 0;
       const extra = Math.max(0, track.scrollWidth - window.innerWidth);
-      const total = section.offsetHeight - window.innerHeight;
+      const total = (section.offsetHeight || (extra + window.innerHeight)) - window.innerHeight;
       const p =
         total > 0
           ? Math.min(1, Math.max(0, -section.getBoundingClientRect().top / total))
@@ -117,11 +121,21 @@ export default function ProjectsPreview({ initialProjects }: ProjectsPreviewProp
       onScroll();
     };
 
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            measure();
+            onScroll();
+          })
+        : null;
+    if (ro && track) ro.observe(track);
+
     measure();
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     return () => {
+      if (ro) ro.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       if (raf) cancelAnimationFrame(raf);
@@ -168,7 +182,7 @@ export default function ProjectsPreview({ initialProjects }: ProjectsPreviewProp
       style={sectionH ? { height: sectionH } : undefined}
     >
       {/* sticky stage: stays on screen while the track slides sideways */}
-      <div className="sticky top-0 h-screen flex flex-col justify-center gap-8 md:gap-10 py-10">
+      <div className="sticky top-0 h-screen flex flex-col justify-center gap-8 md:gap-10 py-10 overflow-hidden">
         <div className="w-full max-w-6xl mx-auto px-6">
           <div className="flex items-end justify-between mb-6">
             <div>

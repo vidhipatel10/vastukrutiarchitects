@@ -69,6 +69,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={true}
                 className={`flex-1 min-w-0 flex items-center justify-center text-center px-2 xl:px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
                   isActive
                     ? isDarkOverlay
@@ -110,6 +111,7 @@ export default function Navbar() {
         >
           <Link
             href="/"
+            prefetch={true}
             className="flex items-center justify-center group/logo focus:outline-none"
           >
             <div className="relative flex items-center justify-center p-2 rounded-xl transition-transform duration-300 hover:scale-[1.04] active:scale-[0.98]">
@@ -139,6 +141,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                prefetch={true}
                 className={`flex-1 min-w-0 flex items-center justify-center text-center px-2 xl:px-4 h-full border-r ${dividerBorder} group relative transition-colors duration-200 ${
                   isActive
                     ? isDarkOverlay
@@ -253,6 +256,7 @@ export default function Navbar() {
         {/* Brand Logo */}
         <Link
           href="/"
+          prefetch={true}
           className="flex items-center shrink-0 group/mobile focus:outline-none"
         >
           <div className="relative h-11 w-auto flex items-center justify-start overflow-hidden p-1 rounded-lg transition-transform duration-300 hover:scale-[1.03]">
@@ -316,6 +320,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
+              prefetch={true}
               onClick={() => setMenuOpen(false)}
               className={`text-sm font-medium tracking-wider uppercase py-2.5 px-3.5 rounded-xl transition-colors ${
                 pathname === l.href

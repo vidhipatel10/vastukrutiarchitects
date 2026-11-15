@@ -13,11 +13,16 @@ const yatra = Yatra_One({
   display: "swap",
 });
 
-const heroImages = [
+const desktopHeroImages = [
   "/projects/Hero%20page%20photo%201.jpeg",
   "/projects/Hero%20page%20photo%202.jpeg",
   "/projects/Hero%20page%20photo%203.jpeg",
   "/projects/Hero%20page%20photo%204.jpeg",
+];
+
+const mobileHeroImages = [
+  "/projects/mobile%20hero%20photo%201.jpeg",
+  "/projects/moblile%20hero%20photo%202.jpeg",
 ];
 
 // Helpers for passing CSS variables from JSX
@@ -62,12 +67,12 @@ const CSS = `
 }
 
 @keyframes vk-logoout{to{opacity:0}}
-.vk-row{display:flex;align-items:flex-end;gap:0;font-size:clamp(3.2rem,11vw,6.5rem);line-height:1}
+.vk-row{display:flex;align-items:flex-end;gap:.12em;font-size:clamp(3.2rem,11vw,6.5rem);line-height:1}
 .vk-letters{display:flex;font-weight:700;letter-spacing:-.02em}
 .vk-letters span{display:inline-block;opacity:0;transform:translateY(40%) rotate(6deg);filter:blur(10px);
  animation:vk-letter .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.2s + var(--i)*.1s)}
 @keyframes vk-letter{to{opacity:1;transform:none;filter:blur(0)}}
-.vk-kruti{padding:0;clip-path:inset(-70% 100% -70% -10%);animation:vk-brush 1s cubic-bezier(.6,0,.2,1) 1s forwards}
+.vk-kruti{padding:0 .06em;clip-path:inset(-70% 100% -70% -10%);animation:vk-brush 1s cubic-bezier(.6,0,.2,1) 1s forwards}
 @keyframes vk-brush{to{clip-path:inset(-70% -10% -70% -10%)}}
 .vk-rule{height:2px;width:0;margin-top:14px;background:#9b3038;animation:vk-rule .7s ease 1.7s forwards,vk-ruleout .4s ease 2.5s forwards}
 @keyframes vk-rule{to{width:100%}}
@@ -104,15 +109,27 @@ const CSS = `
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   // "play" = intro running, "done" = intro finished, "skip" = already seen this session
-  const [intro, setIntro] = useState<"play" | "done" | "skip">("play");
+  // If already seen in this session or prefers reduced motion, skip immediately so page loads instantaneously
+  const [intro, setIntro] = useState<"play" | "done" | "skip">(() => {
+    if (typeof window !== "undefined") {
+      try {
+        if (sessionStorage.getItem("vk-intro-seen") === "1") return "skip";
+      } catch { }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "skip";
+    }
+    return "play";
+  });
+
+  const desktopIndex = currentIndex % desktopHeroImages.length;
+  const mobileIndex = currentIndex % mobileHeroImages.length;
 
   const sectionRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
-  // Slideshow (unchanged)
+  // Slideshow
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % heroImages.length);
+      setCurrentIndex((prev) => (prev + 1) % 12);
     }, 3500);
     return () => clearInterval(timer);
   }, []);
@@ -221,36 +238,41 @@ export default function Hero() {
         </>
       )}
 
-      {/* Background Images Carousel */}
-      <div className="absolute inset-0 overflow-hidden bg-black">
-        {heroImages.map((src, index) => (
-          <div
+      {/* Background Images Carousel - Desktop */}
+      <div className="hidden sm:block absolute inset-0 overflow-hidden">
+        {desktopHeroImages.map((src, index) => (
+          <Image
             key={src}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out ${
-              index === currentIndex
+            src={src}
+            alt={`Vastukruti Architects hero ${index + 1}`}
+            fill
+            priority={index === 0}
+            className={`object-cover object-center transition-all duration-1000 ease-in-out ${
+              index === desktopIndex
                 ? "opacity-100 scale-100"
                 : "opacity-0 scale-105 pointer-events-none"
             }`}
-          >
-            {/* Ambient blurred backdrop on mobile so full uncropped landscape image blends seamlessly */}
-            <Image
-              src={src}
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-center blur-2xl opacity-40 sm:hidden scale-110 pointer-events-none"
-              aria-hidden="true"
-            />
-            {/* Main image: completely visible on mobile (object-contain), full-bleed on desktop (sm:object-cover) */}
-            <Image
-              src={src}
-              alt={`Vastukruti Architects hero ${index + 1}`}
-              fill
-              priority={index === 0}
-              className="object-contain sm:object-cover object-center"
-              sizes="100vw"
-            />
-          </div>
+            sizes="100vw"
+          />
+        ))}
+      </div>
+
+      {/* Background Images Carousel - Mobile (Dedicated portrait photos) */}
+      <div className="block sm:hidden absolute inset-0 overflow-hidden">
+        {mobileHeroImages.map((src, index) => (
+          <Image
+            key={src}
+            src={src}
+            alt={`Vastukruti Architects hero ${index + 1}`}
+            fill
+            priority={index === 0}
+            className={`object-cover object-center transition-all duration-1000 ease-in-out ${
+              index === mobileIndex
+                ? "opacity-100 scale-100"
+                : "opacity-0 scale-105 pointer-events-none"
+            }`}
+            sizes="100vw"
+          />
         ))}
       </div>
 
@@ -314,19 +336,39 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Slide Indicators */}
+      {/* Slide Indicators - Desktop (4 items) */}
       <div
-        className="vk-fade absolute bottom-8 right-6 sm:right-10 z-20 flex items-center gap-2"
+        className="vk-fade hidden sm:flex absolute bottom-8 right-6 sm:right-10 z-20 items-center gap-2"
         style={vd("5s")}
       >
-        {heroImages.map((_, i) => (
+        {desktopHeroImages.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrentIndex(i)}
-            className={`h-1.5 rounded-full transition-all duration-600 ${i === currentIndex
-              ? "w-7 bg-terracotta-400"
-              : "w-2 bg-white/40 hover:bg-white/70"
-              }`}
+            className={`h-1.5 rounded-full transition-all duration-600 ${
+              i === desktopIndex
+                ? "w-7 bg-terracotta-400"
+                : "w-2 bg-white/40 hover:bg-white/70"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+
+      {/* Slide Indicators - Mobile (2 items) */}
+      <div
+        className="vk-fade flex sm:hidden absolute bottom-8 right-6 z-20 items-center gap-2"
+        style={vd("5s")}
+      >
+        {mobileHeroImages.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrentIndex(i)}
+            className={`h-1.5 rounded-full transition-all duration-600 ${
+              i === mobileIndex
+                ? "w-7 bg-terracotta-400"
+                : "w-2 bg-white/40 hover:bg-white/70"
+            }`}
             aria-label={`Go to slide ${i + 1}`}
           />
         ))}
